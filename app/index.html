@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown — a checked ledger of Black Friday prices</title>
+<meta name="description" content="A ledger of Black Friday prices, each read at the store's own product page and stamped with how good the cut really is.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="stamp.svg" type="image/svg+xml">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M5 24.5 14.5 7h4L28 24.5h-4.6l-1.7-3.6h-7.4l-1.7 3.6H5Zm7.9-7h5.2L15.5 12l-2.6 5.5Z"/>
+      </svg>
+      <div>
+        <p class="wordmark">Markdown</p>
+        <p class="tagline">A checked ledger of Black&nbsp;Friday prices</p>
+      </div>
+    </div>
+    <p class="stamp-line">
+      <span class="stamp-dot" aria-hidden="true"></span>
+      Last price read <time id="last-check">—</time>
+    </p>
+  </div>
+</header>
+
+<main id="board">
+  <section class="lede wrap" aria-labelledby="lede-h">
+    <h1 id="lede-h">Every price read at the store, then stamped for whether the cut is real.</h1>
+    <p class="lede-sub">
+      Fifty deals, each opened on the retailer's own product page and read there. No invented
+      &ldquo;was&rdquo; price, no list price dressed up as a saving.
+    </p>
+    <div class="lede-row">
+      <dl class="tally" id="tally" aria-label="Board totals"></dl>
+      <div class="key" id="key" role="group" aria-label="Filter by verdict"></div>
+    </div>
+  </section>
+
+  <section class="controls wrap" aria-label="Search and filters">
+    <div class="search-row">
+      <label class="field search">
+        <span class="field-label">Search</span>
+        <input id="q" type="search" name="q" placeholder="airpods, OLED, LEGO, ninja…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="field-label">Store</span>
+        <select id="store"><option value="">All stores</option></select>
+      </label>
+      <label class="field">
+        <span class="field-label">At least</span>
+        <select id="off">
+          <option value="0">Any discount</option>
+          <option value="20">20% off</option>
+          <option value="30">30% off</option>
+          <option value="40">40% off</option>
+          <option value="50">50% off</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Order</span>
+        <select id="sort">
+          <option value="best">Best value first</option>
+          <option value="cut">Biggest cut</option>
+          <option value="low">Cheapest first</option>
+          <option value="recent">Recently checked</option>
+          <option value="store">Store A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <p class="result-line"><span id="count">—</span> <button class="linkish" id="reset" type="button" hidden>Clear filters</button></p>
+  </section>
+
+  <section class="wrap" aria-live="polite">
+    <div id="app"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>
+    <strong>How this board is made.</strong> Every price here was opened and read on the retailer's
+    own product page on 28 November 2026 (UTC), and is only as fresh as the time printed beside it.
+    Prices move; the link is the only thing that stays true. Nothing is fetched when you open this
+    page — the whole ledger ships with it.
+  </p>
+  <p class="foot-fine">
+    Where the store printed its own list or compare-at price, that is the &ldquo;was&rdquo; and the row
+    says <em>compare-at</em>. Where it printed only a price, the anchor is the manufacturer's published
+    list and the row says <em>maker list</em> — read the stamp before you trust the percentage.
+    &ldquo;Lowest seen&rdquo; means the lowest this board found for that product, not a promise about
+    tomorrow. Store and product names belong to their owners; this is an independent record of what
+    they were charging.
+  </p>
+</footer>
+
+<noscript>
+  <p class="wrap noscript">This board is built by a small script from data shipped alongside it, so it needs JavaScript on. The deals themselves are plain data in <code>data.js</code>.</p>
+</noscript>
+</body>
+</html>

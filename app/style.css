@@ -1,0 +1,502 @@
+/* Markdown — a ledger, not a shop window.
+   Paper, ink, and a rubber stamp per line. One stylesheet, no framework. */
+
+:root {
+  --paper: #f6f1e6;
+  --paper-2: #fffdf7;
+  --ink: #191713;
+  --ink-2: #4d473d;
+  --ink-3: #7b7365;
+  --rule: #ddd3c0;
+  --rule-2: #c9bda5;
+
+  --green: #1f6b45;
+  --green-wash: #e5efe4;
+  --amber: #8a5a09;
+  --amber-wash: #f8eed6;
+  --red: #9b2c20;
+  --red-wash: #f8e4de;
+  --slate: #4a5560;
+  --slate-wash: #e8eaec;
+
+  --serif: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --radius: 3px;
+  --shadow: 0 1px 0 rgba(25, 23, 19, .06), 0 6px 18px -12px rgba(25, 23, 19, .5);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  /* a faint ruled-paper tooth, drawn not fetched */
+  background-image:
+    repeating-linear-gradient(180deg, rgba(25, 23, 19, .028) 0 1px, transparent 1px 28px);
+}
+
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+a { color: var(--green); text-underline-offset: 2px; }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--ink); color: var(--paper); padding: .6rem .9rem;
+}
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; }
+
+/* ── masthead ───────────────────────────────────────────────────────────── */
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+.masthead-in {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+  align-items: center; justify-content: space-between;
+  padding: .5rem 0 .45rem;
+}
+.brand { display: flex; align-items: center; gap: .7rem; }
+.brand-mark { width: 30px; height: 30px; fill: var(--ink); flex: none; }
+.wordmark {
+  margin: 0; font: 700 1.32rem/1 var(--serif);
+  letter-spacing: -.015em;
+}
+.tagline {
+  margin: .18rem 0 0;
+  font: 500 .72rem/1.2 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.stamp-line {
+  margin: 0; display: flex; align-items: center; gap: .45rem;
+  font: 500 .78rem/1 var(--mono);
+  color: var(--ink-2);
+}
+.stamp-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 3px var(--green-wash);
+}
+
+/* ── lede ───────────────────────────────────────────────────────────────── */
+
+.lede { padding: .4rem 0 .25rem; }
+.lede h1 {
+  margin: 0;
+  font: 600 clamp(1.2rem, 2.4vw, 1.45rem)/1.1 var(--serif);
+  letter-spacing: -.022em;
+  max-width: 62ch;
+  text-wrap: balance;
+}
+.lede-sub {
+  margin: .3rem 0 0;
+  max-width: 92ch;
+  color: var(--ink-2);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+/* The totals and the stamp key sit on one line: both are summaries of the
+   whole board, so they belong together above the filters. */
+.lede-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .5rem 1.4rem;
+  margin-top: .65rem;
+}
+
+.tally {
+  display: flex; flex-wrap: wrap; gap: 0; margin: 0;
+}
+.tally div {
+  padding: .2rem .9rem .2rem 0;
+  margin-right: .9rem;
+  border-right: 1px solid var(--rule);
+}
+.tally div:last-child { border-right: 0; margin-right: 0; }
+.tally dt {
+  font: 500 .68rem/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tally dd {
+  margin: .15rem 0 0;
+  font: 700 1.08rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.tally dd small { font-size: .62em; font-weight: 500; color: var(--ink-3); }
+
+/* The stamp key. It is also the verdict filter: each stamp shows how many
+   deals carry it, and clicking one narrows the board to that stamp. */
+.key {
+  display: flex; flex-wrap: wrap; gap: .3rem; margin: 0;
+}
+.key .stamp {
+  cursor: pointer;
+  font: 700 .6rem/1 var(--sans);
+  padding: .3rem .5rem .26rem;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.key .stamp[aria-pressed="true"] {
+  background: var(--stamp);
+  color: var(--paper-2);
+}
+.key .stamp .n { opacity: .7; font-variant-numeric: tabular-nums; margin-left: .2rem; }
+.key .stamp:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+
+/* ── controls ───────────────────────────────────────────────────────────── */
+
+.controls {
+  padding: .45rem 0 .3rem;
+  background: linear-gradient(var(--paper) 78%, rgba(246, 241, 230, 0));
+}
+.search-row {
+  display: grid; gap: .5rem;
+  grid-template-columns: minmax(0, 2.1fr) repeat(3, minmax(0, 1fr));
+}
+.field { display: block; min-width: 0; }
+.field-label {
+  display: block;
+  font: 600 .63rem/1 var(--sans);
+  letter-spacing: .11em; text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: .32rem;
+}
+.field input, .field select {
+  width: 100%;
+  padding: .52rem .6rem;
+  font: 500 .9rem/1.2 var(--sans);
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+  appearance: none;
+}
+.field select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 1.9rem;
+}
+.field input:focus-visible, .field select:focus-visible,
+.chip:focus-visible, .card-link:focus-visible, .linkish:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: .26rem; margin-top: .32rem; }
+.chip {
+  padding: .24rem .55rem;
+  font: 600 .73rem/1.2 var(--sans);
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--ink-2); color: var(--ink); }
+.chip[aria-pressed="true"] {
+  background: var(--ink); color: var(--paper-2); border-color: var(--ink);
+}
+.chip .n { opacity: .6; font-variant-numeric: tabular-nums; }
+
+.result-line {
+  display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
+  margin: .38rem 0 0;
+  font: 500 .78rem/1.3 var(--mono);
+  color: var(--ink-3);
+}
+.linkish {
+  padding: 0; border: 0; background: none;
+  font: inherit; color: var(--green);
+  text-decoration: underline; cursor: pointer;
+}
+
+/* ── the ledger ─────────────────────────────────────────────────────────── */
+
+#app { padding: .4rem 0 3rem; }
+
+.ledger {
+  border-top: 2px solid var(--ink);
+  background: var(--paper-2);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Desktop: one row per deal, eight columns, aligned so the eye can run down
+   the price column and down the verdict column separately. */
+.head, .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) .7fr .62fr .62fr .42fr minmax(0, 5.1fr) .9fr auto;
+  gap: 0 .55rem;
+  align-items: baseline;
+  padding: .28rem .7rem;
+}
+.head {
+  padding-top: .34rem; padding-bottom: .34rem;
+  border-bottom: 1px solid var(--rule-2);
+  background: var(--paper);
+}
+.head .h {
+  font: 600 .6rem/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.head .h2, .head .h3, .head .h4 { text-align: right; }
+
+.row {
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--stamp, var(--rule-2));
+  padding-left: .65rem;
+}
+.row:last-child { border-bottom: 0; }
+.row:hover { background: #fffdf9; }
+
+/* The source note is the least urgent field on a line, so it is a hover
+   detail on a pointer device and printed in full on touch, where there is no
+   hover to reveal it. It never leaves the page's own text. */
+.src {
+  font: 400 .66rem/1.25 var(--sans);
+  color: var(--ink-3);
+}
+@media (hover: hover) and (min-width: 621px) {
+  .src {
+    max-width: 15ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row:hover .src, .row:focus-within .src {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+.row h3 {
+  margin: 0;
+  font: 600 .92rem/1.2 var(--serif);
+  letter-spacing: -.005em;
+}
+.row .sub {
+  margin: .05rem 0 0;
+  font: 500 .62rem/1.15 var(--sans);
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.c-store {
+  font: 600 .8rem/1.25 var(--sans);
+  color: var(--ink-2);
+  align-self: baseline;
+}
+.c-price { text-align: right; }
+.sale {
+  font: 700 1.06rem/1 var(--mono);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.c-was { text-align: right; }
+.was {
+  font: 500 .78rem/1 var(--mono);
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.c-off { text-align: right; }
+.off {
+  font: 700 .82rem/1 var(--mono);
+  color: var(--stamp);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The stamp sits on the same line as its evidence: the badge answers "is this
+   a deal", the sentence says why, and both read in one pass. Stacking them
+   cost 20px a row, which is a whole deal on a screenshot. */
+.c-verdict {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: .12rem .38rem;
+}
+.stamp {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: .28rem;
+  padding: .2rem .4rem .18rem;
+  font: 700 .58rem/1 var(--sans);
+  letter-spacing: .075em; text-transform: uppercase;
+  color: var(--stamp);
+  border: 1.4px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-1.2deg);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.stamp .glyph { font-size: .85em; line-height: 1; }
+.ev { font-size: .76rem; line-height: 1.32; color: var(--ink-2); }
+.note { font-size: .73rem; line-height: 1.3; color: var(--ink-3); font-style: italic; }
+
+.c-check { display: flex; flex-direction: column; gap: .12rem; }
+.checked {
+  font: 600 .7rem/1.25 var(--mono);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-link { text-align: right; }
+.card-link {
+  display: inline-block;
+  font: 600 .72rem/1 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  padding: .36rem .5rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.card-link:hover { background: var(--ink); color: var(--paper-2); }
+
+/* stamp colours, driven by the data */
+.s-newlow { --stamp: var(--green); }
+.s-strong  { --stamp: #17635c; }
+.s-typical { --stamp: var(--amber); }
+.s-routine { --stamp: var(--slate); }
+.s-inflated{ --stamp: var(--red); }
+
+/* ── compare panel ──────────────────────────────────────────────────────── */
+
+.compare {
+  margin: 1.4rem 0 0;
+  padding: .9rem 1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+}
+.compare h2 {
+  margin: 0 0 .1rem;
+  font: 600 1.02rem/1.2 var(--serif);
+}
+.compare p { margin: .2rem 0 .6rem; font-size: .84rem; color: var(--ink-2); }
+.compare table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.compare th, .compare td {
+  padding: .35rem .5rem .35rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.compare th {
+  font: 600 .65rem/1.2 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.compare td.num { font-family: var(--mono); font-weight: 600; }
+.compare tr.best td { color: var(--green); }
+
+/* ── empty state ────────────────────────────────────────────────────────── */
+
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--radius);
+  color: var(--ink-3);
+}
+.empty strong { display: block; color: var(--ink); font: 600 1rem/1.4 var(--serif); margin-bottom: .3rem; }
+
+/* ── footer ─────────────────────────────────────────────────────────────── */
+
+.foot {
+  border-top: 2px solid var(--ink);
+  padding: 1.5rem 0 3rem;
+  font-size: .86rem;
+  color: var(--ink-2);
+}
+.foot p { max-width: 74ch; }
+.foot-fine { color: var(--ink-3); font-size: .8rem; }
+
+.noscript {
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px dashed var(--rule-2);
+  color: var(--ink-2);
+}
+
+/* ── narrow ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 780px) {
+  .search-row { grid-template-columns: 1fr 1fr; }
+  .field.search { grid-column: 1 / -1; }
+  .tally div { padding-right: .8rem; margin-right: .8rem; }
+  .tally dd { font-size: 1rem; }
+}
+
+/* Below 860px the eight columns stop fitting, so a row becomes a card. Every
+   field a shopper needs stays: the sale and usual price sit together, the
+   stamp and its evidence below them, then the check time and the store link.
+   Nothing is dropped on a phone. */
+@media (max-width: 860px) {
+  .wrap { width: min(1180px, 100% - 1.5rem); }
+  .lede { padding: .9rem 0 .7rem; }
+  .lede h1 { font-size: 1.3rem; line-height: 1.16; }
+  .lede-sub { font-size: .84rem; }
+  .controls { padding-top: .2rem; }
+
+  .ledger { box-shadow: none; background: transparent; border-top: 0; }
+  .head { display: none; }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+      "deal    deal    deal    deal"
+      "store   store   store   store"
+      "price   was     .       off"
+      "verdict verdict verdict verdict"
+      "check   check   link    link";
+    gap: .06rem .45rem;
+    align-items: baseline;
+    padding: .65rem .7rem .6rem .75rem;
+    margin-bottom: .4rem;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--stamp, var(--rule-2));
+    border-radius: var(--radius);
+  }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+
+  .c-deal { grid-area: deal; }
+  .c-store { grid-area: store; font-size: .72rem; }
+  .c-price { grid-area: price; text-align: left; }
+  .c-was { grid-area: was; text-align: left; }
+  .c-off { grid-area: off; text-align: right; }
+  .c-verdict { grid-area: verdict; margin-top: .25rem; }
+  .c-check { grid-area: check; }
+  .c-link { grid-area: link; text-align: right; }
+
+  .row h3 { font-size: .95rem; }
+  .sale { font-size: 1.14rem; }
+  .was { font-size: .76rem; }
+  .off { font-size: .8rem; }
+  .ev { font-size: .76rem; }
+  .note { font-size: .72rem; }
+  .card-link { padding: .32rem .48rem; }
+  /* the source note is never truncated on touch: there is no hover to expand it */
+  .src { max-width: none; white-space: normal; }
+
+  .tally { display: grid; grid-template-columns: 1fr 1fr; }
+  .tally div { border-right: 0; margin-right: 0; padding: .35rem 0; }
+  .tally div:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: .7rem; }
+  .tally div:nth-child(even) { padding-left: .7rem; }
+
+  .compare { padding: .7rem; }
+  .compare table { font-size: .78rem; }
+  .compare th, .compare td { padding: .3rem .3rem .3rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
